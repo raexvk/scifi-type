@@ -1,0 +1,75 @@
+{
+  "name": "scifi-type",
+  "displayName": "Sci-Fi Type",
+  "description": "Movie-style decryption scramble effect when AI tools stream text into your editor",
+  "version": "0.1.0",
+  "publisher": "scifi-type",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scifiType.toggle",
+        "title": "Sci-Fi Type: Toggle Effect"
+      }
+    ],
+    "configuration": {
+      "title": "Sci-Fi Type",
+      "properties": {
+        "scifiType.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the scramble effect"
+        },
+        "scifiType.scrambleDuration": {
+          "type": "number",
+          "default": 600,
+          "description": "Max animation duration in milliseconds"
+        },
+        "scifiType.frameInterval": {
+          "type": "number",
+          "default": 35,
+          "description": "Milliseconds between animation frames"
+        },
+        "scifiType.staggerDelay": {
+          "type": "number",
+          "default": 15,
+          "description": "Milliseconds between each character locking in"
+        },
+        "scifiType.scrambleColor": {
+          "type": "string",
+          "default": "#00ff00",
+          "description": "Base green color for the scramble effect"
+        },
+        "scifiType.minInsertionLength": {
+          "type": "number",
+          "default": 2,
+          "description": "Minimum characters to trigger the effect"
+        },
+        "scifiType.maxAnimatedChars": {
+          "type": "number",
+          "default": 500,
+          "description": "Maximum characters to animate per insertion"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
